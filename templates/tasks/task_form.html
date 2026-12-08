@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+<div class="card task-card p-4">
+<h1 class="h3 mb-4">{{ heading }}</h1>
+<form method="post">{% csrf_token %}
+  {% for field in form %}
+    <div class="mb-3">
+      {% if field.field.widget.input_type == "checkbox" %}
+        <div class="form-check">{{ field }} <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label></div>
+      {% else %}
+        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+      {% endif %}
+      {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+    </div>
+  {% endfor %}
+  <div class="d-flex gap-2"><button class="btn btn-primary">Сохранить</button><a class="btn btn-light" href="{% url 'home' %}">Отмена</a></div>
+</form>
+<div class="mt-4 small text-secondary">Быстрые значения: <button type="button" class="btn btn-sm btn-outline-secondary" onclick="setTime(5)">5 мин</button> <button type="button" class="btn btn-sm btn-outline-secondary" onclick="setTime(15)">15 мин</button> <button type="button" class="btn btn-sm btn-outline-secondary" onclick="setTime(60)">60 мин</button> <button type="button" class="btn btn-sm btn-outline-secondary" onclick="setTime(180)">3 часа</button> <button type="button" class="btn btn-sm btn-outline-secondary" onclick="setDays(1)">1 день</button> <button type="button" class="btn btn-sm btn-outline-secondary" onclick="setDays(2)">2 дня</button> <button type="button" class="btn btn-sm btn-outline-secondary" onclick="setDays(7)">Неделя</button></div>
+</div></div></div>
+<script>
+function setTime(value) {
+  document.getElementById("id_duration_value").value = value;
+  document.getElementById("id_duration_unit").value = "minutes";
+}
+function setDays(value) {
+  document.getElementById("id_duration_value").value = value;
+  document.getElementById("id_duration_unit").value = "days";
+}
+</script>
+{% endblock %}

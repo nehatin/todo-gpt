@@ -1,0 +1,15 @@
+[Unit]
+Description=Todo Telegram bot (aiogram polling)
+After=network.target postgresql.service
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/todo
+EnvironmentFile=/srv/todo/.env
+ExecStart=/srv/todo/.venv/bin/python -m tasks.telegram_bot
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

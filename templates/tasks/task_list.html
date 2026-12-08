@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Задачи — Todo{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div><h1 class="h2 mb-1">{% if preset %}{{ preset.name }}{% else %}Активные задачи{% endif %}</h1>
+  <p class="text-secondary mb-0">Выполненные задачи находятся в отдельном разделе.</p></div>
+  <a class="btn btn-primary" href="{% url 'task_create' %}">＋ Создать</a>
+</div>
+<div class="row g-3">
+{% for task in tasks %}
+<div class="col-md-6 col-lg-4"><div class="card task-card p-3 h-100">
+  <div class="d-flex justify-content-between gap-2">
+    <a class="fw-semibold text-decoration-none text-dark" href="{% url 'task_detail' task.id %}">{{ task.title }}</a>
+    {% if task.is_important %}<span class="important-mark">★</span>{% endif %}
+  </div>
+  <div class="muted-small mt-1">{{ task.duration_label }} · {{ task.bucket_label }}</div>
+  <p class="small mt-2 mb-3">{{ task.description|truncatechars:120 }}</p>
+  <form method="post" action="{% url 'task_toggle_done' task.id %}" class="mt-auto">{% csrf_token %}
+    <button class="btn btn-sm btn-outline-success">Отметить выполненной</button>
+  </form>
+</div></div>
+{% empty %}<div class="col-12"><div class="card task-card p-4 text-secondary">Задач пока нет.</div></div>{% endfor %}
+</div>
+{% endblock %}

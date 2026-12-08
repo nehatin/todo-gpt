@@ -1,0 +1,14 @@
+[Unit]
+Description=Todo Django web (Gunicorn)
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/todo
+EnvironmentFile=/srv/todo/.env
+ExecStart=/srv/todo/.venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:8001 --workers 3 --timeout 60
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

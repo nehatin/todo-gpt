@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ task.title }} — Todo{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+<div class="card task-card p-4">
+<div class="d-flex justify-content-between align-items-start gap-2">
+  <h1 class="h2">{{ task.title }}</h1>
+  {% if task.is_important %}<span class="badge text-bg-warning">★ Важная</span>{% endif %}
+</div>
+<p class="text-secondary">{{ task.duration_label }} · Категория: {{ task.bucket_label }}</p>
+<div class="mb-4">{{ task.description|linebreaksbr|default:"Описание отсутствует." }}</div>
+<div class="muted-small mb-3">Создана: {{ task.created_at|date:"d.m.Y H:i" }}</div>
+<div class="d-flex flex-wrap gap-2">
+  <a class="btn btn-primary" href="{% url 'task_edit' task.id %}">Редактировать</a>
+  <form method="post" action="{% url 'task_toggle_done' task.id %}">{% csrf_token %}<button class="btn btn-outline-success">Отметить выполненной</button></form>
+  <form method="post" action="{% url 'task_delete' task.id %}" onsubmit="return confirm('Удалить задачу?')">{% csrf_token %}<button class="btn btn-outline-danger">Удалить</button></form>
+  <a class="btn btn-light" href="{% url 'home' %}">На главную</a>
+</div>
+</div></div></div>
+{% endblock %}
