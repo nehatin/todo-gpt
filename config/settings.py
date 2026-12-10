@@ -6,7 +6,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 SECRET_KEY = os.getenv("SECRET_KEY", "unsafe-development-key-change-this")
+
+'''
 DEBUG = os.getenv("DEBUG", "False").lower() == "true"
+'''
+DEBUG = True
+
+
 ALLOWED_HOSTS = [x.strip() for x in os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",") if x.strip()]
 CSRF_TRUSTED_ORIGINS = [x.strip() for x in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",") if x.strip()]
 
@@ -39,6 +45,9 @@ TEMPLATES = [{
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 
+
+
+'''
 DATABASES = {"default": {
     "ENGINE": "django.db.backends.postgresql",
     "NAME": os.getenv("DB_NAME", "todo"),
@@ -47,6 +56,16 @@ DATABASES = {"default": {
     "HOST": os.getenv("DB_HOST", "127.0.0.1"),
     "PORT": os.getenv("DB_PORT", "5432"),
 }}
+
+'''
+
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
+    }
+}
+
 
 AUTHENTICATION_BACKENDS = ["tasks.backends.EmailOrUsernameBackend"]
 
